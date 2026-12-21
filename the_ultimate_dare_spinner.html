@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ULTIMATE DARE SPINNER</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Base & Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090914;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.22) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.20) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(236, 72, 153, 0.18) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-nav {
+            background: rgba(9, 9, 20, 0.78);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Neon Glows */
+        .text-gradient {
+            background: linear-gradient(135deg, #c084fc 0%, #38bdf8 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+        }
+
+        .wheel-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #8b5cf6, #06b6d4, #ec4899, #3b82f6, #8b5cf6);
+            filter: blur(14px);
+            opacity: 0.45;
+            z-index: 0;
+            animation: slowPulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowPulse {
+            from { opacity: 0.35; transform: scale(0.99); }
+            to { opacity: 0.65; transform: scale(1.015); }
+        }
+
+        canvas#wheelCanvas {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08), 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+            display: block;
+        }
+
+        /* Pointer at top */
+        .wheel-pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+            transition: transform 0.08s ease;
+        }
+        .wheel-pointer.tick {
+            transform: translateX(-50%) rotate(-14deg);
+        }
+
+        /* Center Spin Button */
+        .spin-btn-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
+            background-size: 200% 200%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.75), inset 0 0 15px rgba(255,255,255,0.4);
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.1;
+        }
+        @media (min-width: 640px) {
+            .spin-btn-center {
+                width: 112px;
+                height: 112px;
+                font-size: 1rem;
+            }
+        }
+        .spin-btn-center:hover:not(:disabled) {
+            transform: translate(-50%, -50%) scale(1.09);
+            box-shadow: 0 0 42px rgba(236, 72, 153, 0.9), inset 0 0 20px rgba(255,255,255,0.6);
+        }
+        .spin-btn-center:active:not(:disabled) {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+        .spin-btn-center:disabled {
+            opacity: 0.75;
+            cursor: not-allowed;
+            filter: grayscale(0.25);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Confetti Overlay -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-dharmachakra text-white text-lg"></i>
+                </div>
+                <span class="font-display font-black tracking-tight text-lg sm:text-xl text-white">DARE<span class="text-cyan-400">SPIN</span></span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mute / Unmute Button -->
+                <button id="soundToggleBtn" type="button" aria-label="Toggle Sound" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-200 transition flex items-center gap-2">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-cyan-400"></i>
+                    <span class="hidden sm:inline" id="soundLabel">Sound On</span>
+                </button>
+
+                <!-- Admin Button -->
+                <button id="openAdminBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600/80 to-pink-600/80 hover:from-purple-500 hover:to-pink-500 border border-white/15 text-sm font-semibold text-white transition flex items-center gap-2 shadow-lg shadow-purple-900/30">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+        <!-- Hero Header -->
+        <section class="text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-wider uppercase text-cyan-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Interactive Party Edition
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-gradient leading-tight">
+                THE ULTIMATE DARE SPINNER
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg md:text-xl font-medium">
+                One Spin. One Dare. Endless Fun!
+            </p>
+        </section>
+
+        <!-- Spinning Wheel Section -->
+        <section class="flex flex-col items-center justify-center pt-2 pb-4">
+            <div class="wheel-container">
+                <!-- Glowing halo behind wheel -->
+                <div class="wheel-ring"></div>
+
+                <!-- Pointer at the top -->
+                <div id="wheelPointer" class="wheel-pointer">
+                    <svg width="46" height="54" viewBox="0 0 46 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23 52L4 14C1.5 9 5.2 2 11 2H35C40.8 2 44.5 9 42 14L23 52Z" fill="url(#pointerGrad)" stroke="#FFFFFF" stroke-width="3"/>
+                        <circle cx="23" cy="14" r="5" fill="#0f172a"/>
+                        <defs>
+                            <linearGradient id="pointerGrad" x1="23" y1="2" x2="23" y2="52" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f472b6"/>
+                                <stop offset="1" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- HTML5 Canvas Wheel -->
+                <canvas id="wheelCanvas"></canvas>
+
+                <!-- Center Spin Button -->
+                <button id="spinBtn" type="button" class="spin-btn-center" aria-label="Spin the wheel">
+                    <span>SPIN</span>
+                    <span>THIS</span>
+                </button>
+            </div>
+            <p id="wheelStatusHint" class="mt-6 text-sm text-slate-400 text-center">
+                Tap <strong class="text-white">SPIN THIS</strong> or press <kbd class="px-2 py-0.5 rounded bg-white/10 text-slate-200 font-mono text-xs">Space</kbd> to spin!
+            </p>
+        </section>
+
+        <!-- Selected Outcome Section -->
+        <section id="selectedOutcomeSection" class="max-w-2xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div id="outcomeGlowBar" class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-purple-500 via-cyan-400 to-pink-500"></div>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Current Selected Dare</p>
+                <div id="selectedOutcomeDisplay" class="font-display text-2xl sm:text-3xl font-extrabold text-white min-h-[2.5rem] flex items-center justify-center">
+                    <span class="text-slate-400 text-lg font-medium">Spin the wheel to reveal your dare!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Participant Name Form (Single Question) -->
+        <section class="max-w-2xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <form id="participantForm" class="space-y-4">
+                    <label for="participantNameInput" class="block font-display text-xl sm:text-2xl font-bold text-white text-center">
+                        What is your name?
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            id="participantNameInput" 
+                            type="text" 
+                            maxlength="40"
+                            placeholder="Enter your name..." 
+                            class="flex-1 px-5 py-3.5 rounded-2xl bg-slate-900/80 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent text-base transition"
+                            autocomplete="off"
+                        >
+                        <button 
+                            type="submit" 
+                            class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 font-bold text-white shadow-lg shadow-cyan-500/25 transition transform active:scale-95 text-base cursor-pointer"
+                        >
+                            Submit
+                        </button>
+                    </div>
+                    <p id="formHelperText" class="text-xs text-slate-400 text-center">
+                        Your name will be paired with the selected dare and displayed below.
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Two-Column Area: Participants Wall & Spin History -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Public Participants List (2 cols on desktop) -->
+            <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-7 flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="font-display text-xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-users text-pink-400"></i>
+                        Participants & Dares
+                    </h2>
+                    <span id="participantCountBadge" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-cyan-300">0</span>
+                </div>
+                <div id="participantsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Spin History (1 col on desktop) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="font-display text-xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i>
+                        Spin History
+                    </h2>
+                    <button id="resetHistoryBtn" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300 transition flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-rose-500/10">
+                        <i class="fa-solid fa-trash-can"></i> Reset
+                    </button>
+                </div>
+                <div id="historyList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-6 text-center text-xs text-slate-500 mt-10">
+        <p>THE ULTIMATE DARE SPINNER &bull; Safe, Fun & Family-Friendly Edition</p>
+    </footer>
+
+    <!-- RESULT POPUP MODAL -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+        <div id="resultModalCard" class="relative w-full max-w-lg rounded-[2rem] p-8 sm:p-10 text-center text-white shadow-2xl border-2 border-white/25 animate-pop-in overflow-hidden">
+            <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+            <div class="relative z-10 space-y-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm text-3xl shadow-inner">
+                    🎉
+                </div>
+                <p class="text-sm font-extrabold uppercase tracking-[0.2em] text-white/90">Your Dare Is</p>
+                <h2 id="resultModalText" class="font-display text-3xl sm:text-5xl font-black leading-tight drop-shadow-lg break-words">
+                    DARE TEXT
+                </h2>
+                <button id="resultDoneBtn" type="button" class="mt-4 w-full sm:w-auto px-12 py-4 rounded-2xl bg-white text-slate-900 font-black text-lg tracking-wide shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition cursor-pointer">
+                    DONE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL MODAL -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in overflow-y-auto">
+        <div class="glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
+            <button id="closeAdminBtn" type="button" aria-label="Close Admin Panel" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Admin Login View -->
+            <div id="adminLoginView" class="max-w-sm mx-auto py-6 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl text-white shadow-lg">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white">Admin Login</h2>
+                    <p class="text-sm text-slate-400">Sign in to manage wheel dares & view participants.</p>
+                </div>
+                <form id="adminLoginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">Username</label>
+                        <input id="adminUserInput" type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">Password</label>
+                        <input id="adminPassInput" type="password" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <p id="adminLoginError" class="text-xs text-rose-400 hidden"></p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 font-bold text-white shadow-lg transition cursor-pointer">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard View -->
+            <div id="adminDashboardView" class="hidden space-y-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 pr-8">
+                    <div>
+                        <h2 class="font-display text-2xl font-black text-white">Admin Dashboard</h2>
+                        <p class="text-xs text-slate-400">Changes update the spinning wheel instantly.</p>
+                    </div>
+                    <button id="adminLogoutBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-rose-500/20 hover:text-rose-300 text-xs font-semibold text-slate-200 transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Log Out
+                    </button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-purple-500/15 border border-purple-500/30 p-4">
+                        <p class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Total Outcomes</p>
+                        <p id="statTotalOutcomes" class="font-display text-3xl font-black text-white mt-1">0</p>
+                    </div>
+                    <div class="rounded-2xl bg-cyan-500/15 border border-cyan-500/30 p-4">
+                        <p class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Total Participants</p>
+                        <p id="statTotalParticipants" class="font-display text-3xl font-black text-white mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Add Outcome Form -->
+                <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5 space-y-4">
+                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-emerald-400"></i> Add Outcome
+                    </h3>
+                    <form id="addOutcomeForm" class="flex flex-col sm:flex-row gap-3">
+                        <input id="newOutcomeText" type="text" required maxlength="60" placeholder="Enter a fun, safe dare..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <div class="flex items-center gap-2">
+                            <input id="newOutcomeColor" type="color" value="#8b5cf6" title="Pick segment color" class="w-12 h-11 rounded-xl bg-transparent border border-white/20 cursor-pointer">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer whitespace-nowrap">
+                                Add Outcome
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Outcomes List -->
+                <div class="space-y-3">
+                    <h3 class="font-display text-lg font-bold text-white">Manage Outcomes</h3>
+                    <div id="adminOutcomesList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Recent Participants List -->
+                <div class="space-y-3">
+                    <h3 class="font-display text-lg font-bold text-white">Recent Participants</h3>
+                    <div id="adminParticipantsList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Delete Modal (No native confirm()) -->
+    <div id="confirmDeleteModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card max-w-sm w-full rounded-2xl p-6 text-center space-y-5">
+            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 mx-auto flex items-center justify-center text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 class="font-display text-xl font-bold text-white">Remove Outcome?</h3>
+                <p id="confirmDeleteText" class="text-sm text-slate-300 mt-1">Are you sure you want to delete this dare from the wheel?</p>
+            </div>
+            <div class="flex gap-3 justify-center">
+                <button id="cancelDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">Cancel</button>
+                <button id="confirmDeleteBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm transition">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * THE ULTIMATE DARE SPINNER
+         * Single-file interactive application with Web Audio API sound effects,
+         * realistic canvas wheel physics, confetti, participant wall, spin history,
+         * and a built-in Admin Dashboard.
+         */
+
+        // --- Starter Safe, Family-Friendly Dare Outcomes ---
+        let outcomes = [
+            { id: 1, text: "Sing a song chorus", color: "#8b5cf6" },
+            { id: 2, text: "Do 10 jumping jacks", color: "#06b6d4" },
+            { id: 3, text: "Tell your funniest joke", color: "#ec4899" },
+            { id: 4, text: "Speak like a robot", color: "#3b82f6" },
+            { id: 5, text: "Do your best dance move", color: "#a855f7" },
+            { id: 6, text: "Say the alphabet backward", color: "#14b8a6" },
+            { id: 7, text: "Do a dramatic movie quote", color: "#f43f5e" },
+            { id: 8, text: "Balance on one foot 15s", color: "#6366f1" }
+        ];
+
+        let participants = [];
+        let spinHistory = [];
+        let currentSelectedOutcome = null;
+        let isSpinning = false;
+        let currentRotation = 0; // in radians
+        let soundEnabled = true;
+        let isAdminLoggedIn = false;
+        let pendingDeleteId = null;
+
+        // DOM Elements
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spinBtn');
+        const wheelPointer = document.getElementById('wheelPointer');
+        const selectedOutcomeDisplay = document.getElementById('selectedOutcomeDisplay');
+        const outcomeGlowBar = document.getElementById('outcomeGlowBar');
+        const participantForm = document.getElementById('participantForm');
+        const participantNameInput = document.getElementById('participantNameInput');
+        const participantsList = document.getElementById('participantsList');
+        const participantCountBadge = document.getElementById('participantCountBadge');
+        const historyList = document.getElementById('historyList');
+        const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundLabel = document.getElementById('soundLabel');
+
+        // Modals
+        const resultModal = document.getElementById('resultModal');
+        const resultModalCard = document.getElementById('resultModalCard');
+        const resultModalText = document.getElementById('resultModalText');
+        const resultDoneBtn = document.getElementById('resultDoneBtn');
+
+        const adminModal = document.getElementById('adminModal');
+        const openAdminBtn = document.getElementById('openAdminBtn');
+        const closeAdminBtn = document.getElementById('closeAdminBtn');
+        const adminLoginView = document.getElementById('adminLoginView');
+        const adminDashboardView = document.getElementById('adminDashboardView');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminUserInput = document.getElementById('adminUserInput');
+        const adminPassInput = document.getElementById('adminPassInput');
+        const adminLoginError = document.getElementById('adminLoginError');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const addOutcomeForm = document.getElementById('addOutcomeForm');
+        const newOutcomeText = document.getElementById('newOutcomeText');
+        const newOutcomeColor = document.getElementById('newOutcomeColor');
+        const adminOutcomesList = document.getElementById('adminOutcomesList');
+        const adminParticipantsList = document.getElementById('adminParticipantsList');
+        const statTotalOutcomes = document.getElementById('statTotalOutcomes');
+        const statTotalParticipants = document.getElementById('statTotalParticipants');
+
+        const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        // --- Web Audio API Synthesizer for Sound Effects ---
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTickSound() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(240, audioCtx.currentTime + 0.04);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        function playWinSound() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const start = audioCtx.currentTime + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.18, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.42);
+                });
+            } catch (e) {}
+        }
+
+        // --- Toast Notifications ---
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-500/90 border-emerald-300/40 text-white',
+                error: 'bg-rose-500/90 border-rose-300/40 text-white',
+                info: 'bg-slate-800/95 border-cyan-400/40 text-cyan-100'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-sm font-semibold backdrop-blur-md animate-pop-in flex items-center gap-2 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${escapeHTML(message)}</span>`;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // --- Responsive Canvas Sizing & Wheel Drawing ---
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const size = container.clientWidth;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel();
+        }
+
+        function drawWheel() {
+            const size = canvas.parentElement.clientWidth;
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = cx - 4;
+
+            ctx.clearRect(0, 0, size, size);
+
+            if (outcomes.length === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#1e293b';
+                ctx.fill();
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 16px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('No dares added yet', cx, cy);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / outcomes.length;
+
+            outcomes.forEach((item, i) => {
+                const startAngle = currentRotation + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                // Slice fill
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = item.color;
+                ctx.fill();
+
+                // Slice subtle divider
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+                ctx.stroke();
+
+                // Text inside slice
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#ffffff';
+                const fontSize = Math.max(11, Math.min(16, radius / 13));
+                ctx.font = `700 ${fontSize}px Inter, sans-serif`;
+                ctx.shadowColor = 'rgba(0,0,0,0.55)';
+                ctx.shadowBlur = 4;
+
+                const maxTextWidth = radius * 0.58;
+                let label = item.text;
+                if (ctx.measureText(label).width > maxTextWidth) {
+                    while (ctx.measureText(label + '…').width > maxTextWidth && label.length > 0) {
+                        label = label.slice(0, -1);
+                    }
+                    label += '…';
+                }
+                ctx.fillText(label, radius - 18, 0);
+                ctx.restore();
+            });
+
+            // Outer rim shine
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.stroke();
+        }
+
+        // --- Calculate Winning Segment under Top Pointer (-PI/2) ---
+        function getWinnerIndex(rotation) {
+            const sliceAngle = (Math.PI * 2) / outcomes.length;
+            // Pointer is at the top of the circle: angle = -Math.PI / 2 (or 3 * Math.PI / 2)
+            let normalized = (-Math.PI / 2 - rotation) % (Math.PI * 2);
+            if (normalized < 0) normalized += Math.PI * 2;
+            return Math.floor(normalized / sliceAngle) % outcomes.length;
+        }
+
+        // --- Spin Logic (5.5 to 6.8 seconds with realistic ease-out) ---
+        function spinWheel() {
+            if (isSpinning) return;
+            if (outcomes.length === 0) {
+                showToast('Please add at least one dare in the Admin Panel.', 'error');
+                return;
+            }
+
+            isSpinning = true;
+            spinBtn.disabled = true;
+            ensureAudio();
+
+            const duration = 5500 + Math.random() * 1300; // 5.5 - 6.8s
+            const extraTurns = (6 + Math.random() * 4) * Math.PI * 2;
+            const startRotation = currentRotation;
+            const targetRotation = startRotation + extraTurns;
+            const startTime = performance.now();
+            let lastSegment = getWinnerIndex(startRotation);
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Cubic ease-out for realistic deceleration
+                const eased = 1 - Math.pow(1 - progress, 3.8);
+
+                currentRotation = startRotation + (targetRotation - startRotation) * eased;
+                drawWheel();
+
+                const activeSegment = getWinnerIndex(currentRotation);
+                if (activeSegment !== lastSegment) {
+                    lastSegment = activeSegment;
+                    playTickSound();
+                    wheelPointer.classList.add('tick');
+                    setTimeout(() => wheelPointer.classList.remove('tick'), 65);
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    const winnerIdx = getWinnerIndex(currentRotation);
+                    const winner = outcomes[winnerIdx];
+                    handleSpinComplete(winner);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function handleSpinComplete(winner) {
+            currentSelectedOutcome = winner;
+            playWinSound();
+            launchConfetti();
+
+            // Update Selected Outcome section below wheel
+            selectedOutcomeDisplay.innerHTML = `<span class="text-white drop-shadow">${escapeHTML(winner.text)}</span>`;
+            outcomeGlowBar.style.background = winner.color;
+
+            // Add to Spin History
+            spinHistory.unshift({
+                id: Date.now(),
+                text: winner.text,
+                color: winner.color,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            renderHistory();
+
+            // Show Result Popup Modal
+            resultModalText.textContent = winner.text;
+            resultModalCard.style.background = `linear-gradient(135deg, ${winner.color}, #1e1b4b)`;
+            resultModal.classList.remove('hidden');
+            resultModal.classList.add('flex');
+        }
+
+        // --- Confetti Celebration ---
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            const palette = ['#c084fc', '#38bdf8', '#f472b6', '#facc15', '#34d399', '#ffffff'];
+            confettiPieces = Array.from({ length: 120 }, () => ({
+                x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 140,
+                y: confettiCanvas.height * 0.45,
+                vx: (Math.random() - 0.5) * 14,
+                vy: -Math.random() * 14 - 4,
+                size: Math.random() * 8 + 5,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                rotation: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 12,
+                life: 1
+            }));
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let alive = false;
+            confettiPieces.forEach(p => {
+                p.vy += 0.35;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.vRot;
+                p.life -= 0.008;
+                if (p.life > 0) {
+                    alive = true;
+                    cCtx.save();
+                    cCtx.globalAlpha = Math.max(0, p.life);
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate((p.rotation * Math.PI) / 180);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    cCtx.restore();
+                }
+            });
+            if (alive) {
+                confettiAnimId = requestAnimationFrame(updateConfetti);
+            } else {
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // --- Render Lists ---
+        function renderParticipants() {
+            participantCountBadge.textContent = participants.length;
+            statTotalParticipants.textContent = participants.length;
+
+            if (participants.length === 0) {
+                participantsList.innerHTML = `
+                    <div class="col-span-full py-10 text-center text-slate-400">
+                        <i class="fa-regular fa-face-smile-beam text-3xl mb-2 opacity-60"></i>
+                        <p class="text-sm">No participants yet. Spin the wheel and submit your name!</p>
+                    </div>`;
+            } else {
+                participantsList.innerHTML = participants.map(p => `
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-white shrink-0 shadow" style="background:${p.color}">
+                            ${escapeHTML(p.name.charAt(0).toUpperCase())}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="font-bold text-white text-sm truncate">${escapeHTML(p.name)}</p>
+                            <p class="text-xs text-slate-300 mt-0.5 break-words">${escapeHTML(p.dare)}</p>
+                            <p class="text-[10px] text-slate-500 mt-1">${escapeHTML(p.time)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Admin participants view
+            if (participants.length === 0) {
+                adminParticipantsList.innerHTML = `<p class="text-sm text-slate-400 py-3 text-center">No participants submitted yet.</p>`;
+            } else {
+                adminParticipantsList.innerHTML = participants.map(p => `
+                    <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/5 text-sm">
+                        <div class="min-w-0">
+                            <span class="font-bold text-white">${escapeHTML(p.name)}</span>
+                            <span class="text-slate-400 mx-1.5">&rarr;</span>
+                            <span class="text-cyan-300">${escapeHTML(p.dare)}</span>
+                        </div>
+                        <span class="text-xs text-slate-500 shrink-0">${escapeHTML(p.time)}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderHistory() {
+            if (spinHistory.length === 0) {
+                historyList.innerHTML = `
+                    <div class="py-10 text-center text-slate-400">
+                        <i class="fa-solid fa-spinner text-2xl mb-2 opacity-50"></i>
+                        <p class="text-sm">Your spin history will appear here.</p>
+                    </div>`;
+                return;
+            }
+            historyList.innerHTML = spinHistory.map(h => `
+                <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/5">
+                    <span class="w-3 h-3 rounded-full shrink-0" style="background:${h.color}"></span>
+                    <span class="text-sm text-slate-200 flex-1 truncate">${escapeHTML(h.text)}</span>
+                    <span class="text-[11px] text-slate-500 shrink-0">${escapeHTML(h.time)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminOutcomes() {
+            statTotalOutcomes.textContent = outcomes.length;
+            if (outcomes.length === 0) {
+                adminOutcomesList.innerHTML = `<p class="text-sm text-slate-400 py-3 text-center">No outcomes on the wheel.</p>`;
+                return;
+            }
+            adminOutcomesList.innerHTML = outcomes.map(o => `
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-4 h-4 rounded-full shrink-0 border border-white/30" style="background:${o.color}"></span>
+                        <span class="text-sm font-medium text-white truncate">${escapeHTML(o.text)}</span>
+                    </div>
+                    <button type="button" data-delete-id="${o.id}" class="delete-outcome-btn px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold transition shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Remove
+                    </button>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.delete-outcome-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pendingDeleteId = Number(btn.getAttribute('data-delete-id'));
+                    confirmDeleteModal.classList.remove('hidden');
+                    confirmDeleteModal.classList.add('flex');
+                });
+            });
+        }
+
+        // --- Event Listeners ---
+        spinBtn.addEventListener('click', spinWheel);
+
+        // Spacebar shortcut to spin when not typing in an input
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                if (resultModal.classList.contains('hidden') && adminModal.classList.contains('hidden')) {
+                    spinWheel();
+                }
+            }
+        });
+
+        resultDoneBtn.addEventListener('click', () => {
+            resultModal.classList.add('hidden');
+            resultModal.classList.remove('flex');
+            participantNameInput.focus();
+        });
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundIcon.className = soundEnabled ? 'fa-solid fa-volume-high text-cyan-400' : 'fa-solid fa-volume-xmark text-slate-400';
+            soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+            showToast(soundEnabled ? 'Sound effects enabled' : 'Sound effects muted', 'info');
+        });
+
+        participantForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = participantNameInput.value.trim();
+            if (!name) {
+                showToast('Please enter your name before submitting.', 'error');
+                participantNameInput.focus();
+                return;
+            }
+            if (!currentSelectedOutcome) {
+                showToast('Spin the wheel first to get a dare!', 'error');
+                return;
+            }
+            participants.unshift({
+                id: Date.now(),
+                name,
+                dare: currentSelectedOutcome.text,
+                color: currentSelectedOutcome.color,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            participantNameInput.value = '';
+            renderParticipants();
+            showToast(`${name} joined with a dare!`, 'success');
+        });
+
+        resetHistoryBtn.addEventListener('click', () => {
+            if (spinHistory.length === 0) return;
+            spinHistory = [];
+            renderHistory();
+            showToast('Spin history cleared.', 'info');
+        });
+
+        // Admin Modal Controls
+        openAdminBtn.addEventListener('click', () => {
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            updateAdminView();
+        });
+
+        closeAdminBtn.addEventListener('click', () => {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+        });
+
+        function updateAdminView() {
+            if (isAdminLoggedIn) {
+                adminLoginView.classList.add('hidden');
+                adminDashboardView.classList.remove('hidden');
+                renderAdminOutcomes();
+                renderParticipants();
+            } else {
+                adminLoginView.classList.remove('hidden');
+                adminDashboardView.classList.add('hidden');
+            }
+        }
+
+        // Admin Login Handler
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = adminUserInput.value.trim();
+            const pass = adminPassInput.value;
+            // Demo session check (for production, verify on a secure backend / Firebase Auth)
+            if (user === 'dharmik' && pass === '2261447877') {
+                isAdminLoggedIn = true;
+                adminLoginError.classList.add('hidden');
+                adminLoginForm.reset();
+                updateAdminView();
+                showToast('Welcome back, Admin!', 'success');
+            } else {
+                adminLoginError.textContent = 'Invalid username or password.';
+                adminLoginError.classList.remove('hidden');
+            }
+        });
+
+        adminLogoutBtn.addEventListener('click', () => {
+            isAdminLoggedIn = false;
+            updateAdminView();
+            showToast('Logged out of Admin Panel.', 'info');
+        });
+
+        addOutcomeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = newOutcomeText.value.trim();
+            const color = newOutcomeColor.value;
+            if (!text) return;
+            outcomes.push({
+                id: Date.now(),
+                text,
+                color
+            });
+            newOutcomeText.value = '';
+            drawWheel();
+            renderAdminOutcomes();
+            showToast('New dare added to the wheel!', 'success');
+        });
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            confirmDeleteModal.classList.add('hidden');
+            confirmDeleteModal.classList.remove('flex');
+        });
+
+        confirmDeleteBtn.addEventListener('click', () => {
+            if (pendingDeleteId !== null) {
+                outcomes = outcomes.filter(o => o.id !== pendingDeleteId);
+                pendingDeleteId = null;
+                drawWheel();
+                renderAdminOutcomes();
+                showToast('Outcome removed from the wheel.', 'info');
+            }
+            confirmDeleteModal.classList.add('hidden');
+            confirmDeleteModal.classList.remove('flex');
+        });
+
+        // --- Initialize App ---
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            renderParticipants();
+            renderHistory();
+            renderAdminOutcomes();
+        };
+    </script>
+</body>
+</html>
