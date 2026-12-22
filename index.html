@@ -9,315 +9,127 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 body{font-family:Inter,sans-serif;background:#090914;background-image:radial-gradient(at 0 0,rgba(139,92,246,.22),transparent 50%),radial-gradient(at 100% 0,rgba(6,182,212,.2),transparent 50%),radial-gradient(at 50% 100%,rgba(236,72,153,.18),transparent 55%);background-attachment:fixed;color:#f8fafc;overflow-x:hidden}
-h1,h2,h3,.font-display{font-family:Outfit,sans-serif}
-.glass-card{background:rgba(17,24,39,.65);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
-.glass-nav{background:rgba(9,9,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
-.text-gradient{background:linear-gradient(135deg,#c084fc,#38bdf8 50%,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.wheel-container{position:relative;width:100%;max-width:480px;aspect-ratio:1;margin:auto}
-.wheel-ring{position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(#8b5cf6,#06b6d4,#ec4899,#3b82f6,#8b5cf6);filter:blur(14px);opacity:.45;animation:pulse 6s ease-in-out infinite alternate}
-@keyframes pulse{to{opacity:.65;transform:scale(1.015)}}
-canvas#wheelCanvas{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px #ffffff14,0 25px 50px -12px #000d;display:block}
-.wheel-pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);z-index:20;filter:drop-shadow(0 6px 10px #000b)}
-.spin-btn-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:15;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4);border:4px solid white;box-shadow:0 0 30px #8b5cf6bf,inset 0 0 15px #ffffff66;color:white;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-@media(min-width:640px){.spin-btn-center{width:112px;height:112px;font-size:1rem}}
-.spin-btn-center:disabled{opacity:.65;cursor:not-allowed}
-@keyframes popIn{from{opacity:0;transform:scale(.75) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.animate-pop-in{animation:popIn .4s ease-out}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.animate-fade-in{animation:fadeIn .25s ease-out}
-#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:60}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#475569;border-radius:99px}
+h1,h2,h3,.font-display{font-family:Outfit,sans-serif}.glass-card{background:rgba(17,24,39,.68);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}.glass-nav{background:rgba(9,9,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}.text-gradient{background:linear-gradient(135deg,#c084fc,#38bdf8 50%,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.wheel-container{position:relative;width:100%;max-width:390px;aspect-ratio:1;margin:auto}.wheel-ring{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(#8b5cf6,#06b6d4,#ec4899,#3b82f6,#8b5cf6);filter:blur(14px);opacity:.5;animation:pulse 6s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.7;transform:scale(1.015)}}canvas.wheel-canvas{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 7px #ffffff14,0 25px 50px -12px #000d;display:block}.wheel-pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:20;filter:drop-shadow(0 6px 10px #000b)}.spin-btn{border:1px solid #ffffff30;background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 8px 25px #8b5cf655}.spin-btn:disabled{opacity:.45;cursor:not-allowed}.spin-btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+@keyframes popIn{from{opacity:0;transform:scale(.75) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}.animate-pop-in{animation:popIn .4s ease-out}#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:60}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#475569;border-radius:99px}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 <canvas id="confettiCanvas"></canvas>
 <div id="toastContainer" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+<header class="glass-nav sticky top-0 z-40"><div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+<a href="#top" class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-cyan-400 flex items-center justify-center"><i class="fa-solid fa-dharmachakra text-white text-lg"></i></div><span class="font-display font-black text-xl">DARE<span class="text-cyan-400">SPIN</span></span></a>
+<div class="flex items-center gap-2 sm:gap-3"><button id="soundToggleBtn" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm"><i id="soundIcon" class="fa-solid fa-volume-high text-cyan-400"></i> <span id="soundLabel" class="hidden sm:inline">Sound On</span></button><button id="openAdminBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 border border-white/15 text-sm font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i> Admin</button></div>
+</div></header>
+<main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-9">
+<section class="text-center space-y-3"><div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase text-cyan-300"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Multiplayer Party Edition</div><h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-gradient">THE ULTIMATE DARE SPINNER</h1><p class="text-slate-300 text-base sm:text-lg">Pick a player. Spin a dare. Everyone sees the same result!</p><p id="connectionStatus" class="text-xs text-emerald-300"><i class="fa-solid fa-circle text-[7px] mr-1"></i> Connecting to live game...</p></section>
 
-<header class="glass-nav sticky top-0 z-40">
- <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-  <a href="#top" class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-cyan-400 flex items-center justify-center"><i class="fa-solid fa-dharmachakra text-white text-lg"></i></div><span class="font-display font-black text-xl">DARE<span class="text-cyan-400">SPIN</span></span></a>
-  <div class="flex items-center gap-2 sm:gap-3">
-   <button id="soundToggleBtn" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm flex items-center gap-2"><i id="soundIcon" class="fa-solid fa-volume-high text-cyan-400"></i><span id="soundLabel" class="hidden sm:inline">Sound On</span></button>
-   <button id="openAdminBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 border border-white/15 text-sm font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i> Admin</button>
-  </div>
- </div>
-</header>
-
-<main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
- <section class="text-center space-y-3">
-  <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold uppercase text-cyan-300"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactive Party Edition</div>
-  <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black text-gradient">THE ULTIMATE DARE SPINNER</h1>
-  <p class="text-slate-300 text-base sm:text-lg">One Spin. One Dare. Endless Fun!</p>
- </section>
-
- <section class="flex flex-col items-center pt-2 pb-4">
-  <div class="wheel-container"><div class="wheel-ring"></div>
-   <div class="wheel-pointer"><svg width="46" height="54" viewBox="0 0 46 54"><path d="M23 52L4 14C1.5 9 5.2 2 11 2H35C40.8 2 44.5 9 42 14L23 52Z" fill="#f472b6" stroke="#fff" stroke-width="3"/></svg></div>
-   <canvas id="wheelCanvas"></canvas><button id="spinBtn" class="spin-btn-center"><span>SPIN</span><span>THIS</span></button>
-  </div>
-  <p class="mt-6 text-sm text-slate-400 text-center">Tap <strong class="text-white">SPIN THIS</strong> or press Space to spin!</p>
- </section>
-
- <section class="max-w-2xl mx-auto w-full"><div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative">
-  <div id="outcomeGlowBar" class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-purple-500 via-cyan-400 to-pink-500"></div>
-  <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Current Selected Dare</p>
-  <div id="selectedOutcomeDisplay" class="font-display text-2xl sm:text-3xl font-extrabold min-h-10 flex items-center justify-center"><span class="text-slate-400 text-lg font-medium">Spin the wheel to reveal your dare!</span></div>
- </div></section>
-
- <section class="max-w-2xl mx-auto w-full"><div class="glass-card rounded-3xl p-6 sm:p-8">
-  <form id="participantForm" class="space-y-4">
-   <label for="participantNameInput" class="block font-display text-xl sm:text-2xl font-bold text-center">What is your name?</label>
-   <div class="flex flex-col sm:flex-row gap-3"><input id="participantNameInput" type="text" maxlength="40" placeholder="Enter your name..." autocomplete="off" class="flex-1 px-5 py-3.5 rounded-2xl bg-slate-900/80 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
-    <button type="submit" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 font-bold">Submit</button></div>
-   <p class="text-xs text-slate-400 text-center">Your name will be paired with the selected dare and displayed below.</p>
-  </form>
- </div></section>
-
- <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-7">
-   <div class="flex items-center justify-between mb-5"><h2 class="font-display text-xl font-bold"><i class="fa-solid fa-users text-pink-400 mr-2"></i>Participants & Dares</h2><span id="participantCountBadge" class="px-3 py-1 rounded-full bg-white/10 text-xs text-cyan-300">0</span></div>
-   <div id="participantsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[380px] overflow-y-auto"></div>
-  </div>
-  <div class="glass-card rounded-3xl p-6 sm:p-7">
-   <div class="flex items-center justify-between mb-5"><h2 class="font-display text-xl font-bold"><i class="fa-solid fa-clock-rotate-left text-cyan-400 mr-2"></i>Spin History</h2><button id="resetHistoryBtn" class="text-xs font-semibold text-rose-400"> <i class="fa-solid fa-trash-can"></i> Reset</button></div>
-   <div id="historyList" class="space-y-2.5 max-h-[380px] overflow-y-auto"></div>
-  </div>
- </section>
-</main>
-<footer class="border-t border-white/5 py-6 text-center text-xs text-slate-500 mt-10">THE ULTIMATE DARE SPINNER • Safe, Fun & Family-Friendly Edition</footer>
-
-<div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
- <div id="resultModalCard" class="relative w-full max-w-lg rounded-[2rem] p-8 sm:p-10 text-center shadow-2xl border-2 border-white/25 animate-pop-in">
-  <div class="space-y-6"><div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20 text-3xl">🎉</div><p class="text-sm font-extrabold uppercase tracking-widest">Your Dare Is</p><h2 id="resultModalText" class="font-display text-3xl sm:text-5xl font-black break-words">DARE TEXT</h2><button id="resultDoneBtn" class="w-full sm:w-auto px-12 py-4 rounded-2xl bg-white text-slate-900 font-black text-lg">DONE</button></div>
- </div>
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="glass-card rounded-3xl p-5 sm:p-7 text-center space-y-5">
+<div><span class="text-xs uppercase tracking-[.2em] font-bold text-pink-300">Step 1</span><h2 class="font-display text-2xl sm:text-3xl font-black mt-1">Player Wheel</h2><p class="text-sm text-slate-400 mt-1">Select who gets the dare.</p></div>
+<div class="wheel-container"><div class="wheel-ring"></div><div class="wheel-pointer"><svg width="42" height="50" viewBox="0 0 46 54"><path d="M23 52L4 14C1.5 9 5.2 2 11 2H35C40.8 2 44.5 9 42 14L23 52Z" fill="#f472b6" stroke="#fff" stroke-width="3"/></svg></div><canvas id="playerCanvas" class="wheel-canvas"></canvas></div>
+<button id="spinPlayerBtn" class="spin-btn w-full sm:w-auto px-10 py-3.5 rounded-2xl font-black text-lg" disabled><i class="fa-solid fa-rotate mr-2"></i>SPIN PLAYER</button>
+<p id="playerWheelHint" class="text-xs text-slate-400">Waiting for player list...</p>
+<div class="rounded-2xl bg-white/5 border border-white/10 p-3"><p class="text-xs text-slate-400 uppercase font-bold">Selected Player</p><p id="selectedPlayer" class="font-display text-xl font-bold text-pink-300 mt-1">Not selected yet</p></div>
 </div>
+
+<div class="glass-card rounded-3xl p-5 sm:p-7 text-center space-y-5">
+<div><span class="text-xs uppercase tracking-[.2em] font-bold text-cyan-300">Step 2</span><h2 class="font-display text-2xl sm:text-3xl font-black mt-1">Dare Wheel</h2><p class="text-sm text-slate-400 mt-1">Choose a dare for the selected player.</p></div>
+<div class="wheel-container"><div class="wheel-ring"></div><div class="wheel-pointer"><svg width="42" height="50" viewBox="0 0 46 54"><path d="M23 52L4 14C1.5 9 5.2 2 11 2H35C40.8 2 44.5 9 42 14L23 52Z" fill="#38bdf8" stroke="#fff" stroke-width="3"/></svg></div><canvas id="dareCanvas" class="wheel-canvas"></canvas></div>
+<button id="spinDareBtn" class="spin-btn w-full sm:w-auto px-10 py-3.5 rounded-2xl font-black text-lg" disabled><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>SPIN DARE</button>
+<p id="dareWheelHint" class="text-xs text-slate-400">First select a player.</p>
+<div class="rounded-2xl bg-white/5 border border-white/10 p-3"><p class="text-xs text-slate-400 uppercase font-bold">Selected Dare</p><p id="selectedDare" class="font-display text-xl font-bold text-cyan-300 mt-1">Not selected yet</p></div>
+</div>
+</section>
+
+<section class="max-w-3xl mx-auto w-full glass-card rounded-3xl p-6 sm:p-8 text-center"><div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-purple-300"><i class="fa-solid fa-trophy"></i> Latest Game Result</div><p id="latestResult" class="font-display text-xl sm:text-2xl font-bold mt-3">The next result will appear here for everyone.</p><p id="latestStatus" class="text-xs text-slate-400 mt-2">Waiting for the first game.</p></section>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="glass-card rounded-3xl p-6"><div class="flex items-center justify-between mb-4"><h2 class="font-display text-xl font-bold"><i class="fa-solid fa-list-check text-pink-400 mr-2"></i>Players</h2><span id="playerCount" class="text-xs rounded-full bg-white/10 px-3 py-1 text-cyan-300">0</span></div><div id="publicPlayers" class="flex flex-wrap gap-2 text-sm text-slate-300"><span class="text-slate-500">Players will appear here.</span></div></div>
+<div class="glass-card rounded-3xl p-6"><div class="flex items-center justify-between mb-4"><h2 class="font-display text-xl font-bold"><i class="fa-solid fa-clock-rotate-left text-cyan-400 mr-2"></i>Recent Results</h2><span class="text-xs text-slate-500">Live</span></div><div id="publicResults" class="space-y-3 max-h-80 overflow-y-auto"><p class="text-sm text-slate-500">No results yet.</p></div></div>
+</section>
+</main>
+<footer class="border-t border-white/5 py-6 text-center text-xs text-slate-500 mt-8">THE ULTIMATE DARE SPINNER • Safe, Fun & Family-Friendly Edition</footer>
+
+<div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"><div class="glass-card relative w-full max-w-lg rounded-[2rem] p-8 text-center border-2 border-white/25 animate-pop-in"><div class="text-4xl mb-3">🎉</div><p class="text-xs uppercase tracking-widest text-slate-300">The selected player and dare</p><h2 id="modalPlayer" class="font-display text-2xl font-black text-pink-300 mt-2"></h2><p id="modalDare" class="font-display text-2xl sm:text-3xl font-black mt-3 break-words"></p><button id="resultDoneBtn" class="mt-7 px-12 py-3 rounded-2xl bg-white text-slate-900 font-black">DONE</button></div></div>
 
 <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
- <div class="glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
-  <button id="closeAdminBtn" aria-label="Close Admin Panel" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 text-slate-200"><i class="fa-solid fa-xmark"></i></button>
-
-  <div id="adminLoginView" class="max-w-sm mx-auto py-6 space-y-6">
-   <div class="text-center space-y-2"><div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-lock"></i></div><h2 class="font-display text-2xl font-bold">Admin Login</h2><p class="text-sm text-slate-400">Sign in to manage wheel dares & view participants.</p></div>
-   <form id="adminLoginForm" class="space-y-4">
-    <div><label for="adminUserInput" class="block text-xs font-semibold text-slate-300 mb-1.5 uppercase">Admin Email</label><input id="adminUserInput" type="email" required autocomplete="username" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"></div>
-    <div><label for="adminPassInput" class="block text-xs font-semibold text-slate-300 mb-1.5 uppercase">Password</label><input id="adminPassInput" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"></div>
-    <p id="adminLoginError" class="text-xs text-rose-400 hidden"></p>
-    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 font-bold">Sign In</button>
-    <button id="forgotPasswordBtn" type="button" class="w-full text-sm text-cyan-300 hover:text-cyan-200 underline underline-offset-4">Forgot Password?</button>
-   </form>
-  </div>
-
-  <div id="passwordResetView" class="hidden max-w-sm mx-auto py-6 space-y-5">
-   <div class="text-center space-y-2"><div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-key"></i></div><h2 class="font-display text-2xl font-bold">Reset Password</h2><p class="text-sm text-slate-400">Create a new Admin password (at least 8 characters).</p></div>
-   <form id="passwordResetForm" class="space-y-4">
-    <input id="newAdminPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Enter new password" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
-    <input id="confirmAdminPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Confirm new password" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
-    <p id="passwordResetError" class="text-xs text-rose-400 hidden"></p>
-    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 font-bold">Save New Password</button>
-   </form>
-  </div>
-
-  <div id="adminDashboardView" class="hidden space-y-7">
-   <div class="flex flex-wrap items-center justify-between gap-3 pr-8"><div><h2 class="font-display text-2xl font-black">Admin Dashboard</h2><p class="text-xs text-slate-400">Changes update the spinning wheel instantly.</p></div><button id="adminLogoutBtn" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold"><i class="fa-solid fa-right-from-bracket mr-1"></i> Log Out</button></div>
-   <div class="grid grid-cols-2 gap-4"><div class="rounded-2xl bg-purple-500/15 border border-purple-500/30 p-4"><p class="text-xs font-semibold text-purple-300 uppercase">Total Outcomes</p><p id="statTotalOutcomes" class="font-display text-3xl font-black mt-1">0</p></div><div class="rounded-2xl bg-cyan-500/15 border border-cyan-500/30 p-4"><p class="text-xs font-semibold text-cyan-300 uppercase">Total Participants</p><p id="statTotalParticipants" class="font-display text-3xl font-black mt-1">0</p></div></div>
-   <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5 space-y-4"><h3 class="font-display text-lg font-bold"><i class="fa-solid fa-plus-circle text-emerald-400"></i> Add Outcome</h3><form id="addOutcomeForm" class="flex flex-col sm:flex-row gap-3"><input id="newOutcomeText" type="text" required maxlength="60" placeholder="Enter a fun, safe dare..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 border border-white/15 text-white"><div class="flex items-center gap-2"><input id="newOutcomeColor" type="color" value="#8b5cf6" class="w-12 h-11 rounded-xl bg-transparent"><button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Add Outcome</button></div></form></div>
-   <div class="space-y-3"><h3 class="font-display text-lg font-bold">Manage Outcomes</h3><div id="adminOutcomesList" class="space-y-2 max-h-56 overflow-y-auto"></div></div>
-   <div class="space-y-3"><h3 class="font-display text-lg font-bold">Recent Participants</h3><div id="adminParticipantsList" class="space-y-2 max-h-48 overflow-y-auto"></div></div>
-  </div>
- </div>
+<div class="glass-card w-full max-w-4xl rounded-3xl p-6 sm:p-8 relative my-auto max-h-[94vh] overflow-y-auto">
+<button id="closeAdminBtn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+<div id="adminLoginView" class="max-w-sm mx-auto py-6 space-y-5"><div class="text-center"><div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-lock"></i></div><h2 class="font-display text-2xl font-bold mt-3">Admin Login</h2><p class="text-sm text-slate-400">Sign in to manage players, dares and results.</p></div>
+<form id="adminLoginForm" class="space-y-3"><input id="adminUserInput" type="email" required autocomplete="username" placeholder="Admin email" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15"><input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Password" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15"><p id="adminLoginError" class="text-xs text-rose-400 hidden"></p><button class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 font-bold">Sign In</button><button id="forgotPasswordBtn" type="button" class="w-full text-sm text-cyan-300 underline">Forgot Password?</button></form></div>
+<div id="passwordResetView" class="hidden max-w-sm mx-auto py-6 space-y-4"><h2 class="font-display text-2xl font-bold text-center">Reset Admin Password</h2><form id="passwordResetForm" class="space-y-3"><input id="newAdminPassword" type="password" minlength="8" required placeholder="New password" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15"><input id="confirmAdminPassword" type="password" minlength="8" required placeholder="Confirm password" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15"><p id="passwordResetError" class="text-xs text-rose-400 hidden"></p><button class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 font-bold">Save New Password</button></form></div>
+<div id="adminDashboardView" class="hidden space-y-7">
+<div class="flex items-center justify-between gap-3 pr-8"><div><h2 class="font-display text-2xl font-black">Admin Dashboard</h2><p class="text-xs text-slate-400">Only your Admin account can make management changes.</p></div><button id="adminLogoutBtn" class="px-4 py-2 rounded-xl bg-white/10 text-xs">Log Out</button></div>
+<div class="grid md:grid-cols-2 gap-5">
+<div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5 space-y-3"><h3 class="font-display text-lg font-bold text-pink-300">Manage Players</h3><form id="addPlayerForm" class="flex gap-2"><input id="newPlayerName" maxlength="40" required placeholder="Player name" class="min-w-0 flex-1 px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10"><button class="px-4 rounded-xl bg-pink-500 text-white font-bold">Add</button></form><div id="adminPlayers" class="space-y-2 max-h-56 overflow-y-auto"></div></div>
+<div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5 space-y-3"><h3 class="font-display text-lg font-bold text-cyan-300">Manage Dares</h3><form id="addDareForm" class="flex gap-2"><input id="newDareText" maxlength="160" required placeholder="Enter a safe, fun dare" class="min-w-0 flex-1 px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10"><button class="px-4 rounded-xl bg-cyan-500 text-slate-950 font-bold">Add</button></form><div id="adminDares" class="space-y-2 max-h-56 overflow-y-auto"></div></div>
 </div>
-
-<div id="confirmDeleteModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
- <div class="glass-card max-w-sm w-full rounded-2xl p-6 text-center space-y-5"><div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 mx-auto flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h3 class="font-display text-xl font-bold">Remove Outcome?</h3><p id="confirmDeleteText" class="text-sm text-slate-300 mt-1">Are you sure you want to delete this dare from the wheel?</p></div><div class="flex gap-3"><button id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-white/10 font-semibold text-sm">Cancel</button><button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 font-bold text-sm">Remove</button></div></div>
+<div class="space-y-3"><h3 class="font-display text-xl font-bold">Game Results & Status</h3><p class="text-xs text-slate-400">Update each result to Pending or Completed. Everyone can see the status.</p><div id="adminResults" class="space-y-3"><p class="text-sm text-slate-500">No results yet.</p></div></div>
 </div>
+</div></div>
+<div id="confirmModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80"><div class="glass-card max-w-sm w-full rounded-2xl p-6 text-center space-y-4"><h3 id="confirmTitle" class="font-display text-xl font-bold">Confirm</h3><p id="confirmMessage" class="text-sm text-slate-300"></p><div class="flex gap-3"><button id="cancelConfirm" class="flex-1 py-2 rounded-xl bg-white/10">Cancel</button><button id="doConfirm" class="flex-1 py-2 rounded-xl bg-rose-500 font-bold">Remove</button></div></div></div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-// Supabase browser connection. Keep the publishable key here; NEVER put a service_role/secret key in this file.
-const SUPABASE_URL = 'https://mkiisofsxjdjmsmohmop.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gXNy_OqqGUXgOIxfQ7dR4w_jj0OhN19';
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-let outcomes=[], participants=[], spinHistory=[], currentSelectedOutcome=null;
-let isSpinning=false, currentRotation=0, soundEnabled=true, isAdminLoggedIn=false;
-let isPasswordRecovery=false, pendingDeleteId=null, realtimeChannel=null, audioCtx=null;
+const SUPABASE_URL='https://mkiisofsxjdjmsmohmop.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_gXNy_OqqGUXgOIxfQ7dR4w_jj0OhN19';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 const $=id=>document.getElementById(id);
-const canvas=$('wheelCanvas'),ctx=canvas.getContext('2d'),spinBtn=$('spinBtn');
-const adminModal=$('adminModal'),adminLoginView=$('adminLoginView'),passwordResetView=$('passwordResetView'),adminDashboardView=$('adminDashboardView');
-const adminLoginForm=$('adminLoginForm'),adminUserInput=$('adminUserInput'),adminPassInput=$('adminPassInput'),adminLoginError=$('adminLoginError');
-const passwordResetForm=$('passwordResetForm'),newAdminPassword=$('newAdminPassword'),confirmAdminPassword=$('confirmAdminPassword'),passwordResetError=$('passwordResetError');
+const playerCanvas=$('playerCanvas'),dareCanvas=$('dareCanvas');
+const playerCtx=playerCanvas.getContext('2d'),dareCtx=dareCanvas.getContext('2d');
+let players=[],dares=[],results=[],gameState=null;
+let playerRotation=0,dareRotation=0,playerBusy=false,dareBusy=false;
+let isAdmin=false,isPasswordRecovery=false,soundEnabled=true,audioCtx=null;
+let lastGameEventKey='',pendingRemoval=null,channels=[];
+const palette=['#8b5cf6','#0891b2','#db2777','#2563eb','#7c3aed','#0f766e','#be185d','#4f46e5','#0e7490','#9333ea'];
 
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showToast(message,type='info'){
- const colors={success:'bg-emerald-500/90',error:'bg-rose-500/90',info:'bg-slate-800/95'};
- const icons={success:'fa-check-circle',error:'fa-circle-exclamation',info:'fa-circle-info'};
- const toast=document.createElement('div');toast.className=`pointer-events-auto px-4 py-3 rounded-2xl border border-white/20 shadow-xl text-sm font-semibold animate-pop-in flex items-center gap-2 ${colors[type]||colors.info}`;
- const icon=document.createElement('i');icon.className=`fa-solid ${icons[type]||icons.info}`;
- const span=document.createElement('span');span.textContent=message;toast.append(icon,span);$('toastContainer').append(toast);
- setTimeout(()=>{toast.style.opacity='0';setTimeout(()=>toast.remove(),250)},3200);
-}
-function openAdminModal(){adminModal.classList.remove('hidden');adminModal.classList.add('flex');updateAdminView();}
-function closeAdminModal(){adminModal.classList.add('hidden');adminModal.classList.remove('flex');}
-
-function updateAdminView(){
- adminLoginView.classList.add('hidden');passwordResetView.classList.add('hidden');adminDashboardView.classList.add('hidden');
- if(isPasswordRecovery){passwordResetView.classList.remove('hidden');}
- else if(isAdminLoggedIn){adminDashboardView.classList.remove('hidden');renderAdminOutcomes();renderParticipants();}
- else{adminLoginView.classList.remove('hidden');}
-}
-
-// Register the auth listener immediately so the recovery event is not missed.
-supabase.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){
-  isPasswordRecovery=true;isAdminLoggedIn=false;openAdminModal();updateAdminView();
-  showToast('Recovery link verified. Set your new password.','success');
-  return;
- }
- if(event==='SIGNED_OUT'){isPasswordRecovery=false;isAdminLoggedIn=false;updateAdminView();return;}
- if(event==='USER_UPDATED' && isPasswordRecovery){
-  isPasswordRecovery=false;isAdminLoggedIn=Boolean(session?.user);updateAdminView();return;
- }
- // SIGNED_IN must not hide the reset form while a recovery flow is active.
- if(!isPasswordRecovery){isAdminLoggedIn=Boolean(session?.user);updateAdminView();}
-});
-
-async function loadDares(){
- const {data,error}=await supabase.from('dares').select('id,dare_text,color').order('id',{ascending:true});
- if(error){console.error('Could not load dares:',error);showToast('Could not load dares. Check your Supabase connection.','error');return;}
- outcomes=(data||[]).map(d=>({id:d.id,text:d.dare_text,color:d.color||'#8b5cf6'}));drawWheel();renderAdminOutcomes();
-}
-function subscribeToDareChanges(){
- if(realtimeChannel)supabase.removeChannel(realtimeChannel);
- realtimeChannel=supabase.channel('public-dare-updates').on('postgres_changes',{event:'*',schema:'public',table:'dares'},()=>loadDares()).subscribe();
-}
-
-function ensureAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();}
-function playTone(freq,duration=.05){
- if(!soundEnabled)return;try{ensureAudio();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(freq,audioCtx.currentTime);gain.gain.setValueAtTime(.12,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);}catch(e){console.warn(e);}
-}
-function playWinSound(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>playTone(f,.35),i*90));}
-
-function resizeCanvas(){const size=canvas.parentElement.clientWidth,dpr=window.devicePixelRatio||1;canvas.width=size*dpr;canvas.height=size*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drawWheel();}
-function drawWheel(){
- const size=canvas.parentElement.clientWidth,cx=size/2,cy=size/2,radius=cx-4;ctx.clearRect(0,0,size,size);
- if(!outcomes.length){ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fillStyle='#1e293b';ctx.fill();ctx.fillStyle='#94a3b8';ctx.font='bold 16px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('No dares added yet',cx,cy);return;}
- const slice=(Math.PI*2)/outcomes.length;
- outcomes.forEach((item,i)=>{const start=currentRotation+i*slice,end=start+slice;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,start,end);ctx.closePath();ctx.fillStyle=item.color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.28)';ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';const fs=Math.max(11,Math.min(16,radius/13));ctx.font=`700 ${fs}px Inter`;ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=4;let label=item.text;const max=radius*.58;while(ctx.measureText(label+'…').width>max&&label.length>1)label=label.slice(0,-1);if(label!==item.text)label+='…';ctx.fillText(label,radius-18,0);ctx.restore();});
- ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.22)';ctx.stroke();
-}
-function getWinnerIndex(rotation){const slice=2*Math.PI/outcomes.length;let a=(-Math.PI/2-rotation)%(2*Math.PI);if(a<0)a+=2*Math.PI;return Math.floor(a/slice)%outcomes.length;}
-function spinWheel(){
- if(isSpinning)return;if(!outcomes.length){showToast('Please add at least one dare in the Admin Panel.','error');return;}
- isSpinning=true;spinBtn.disabled=true;ensureAudio();const duration=5500+Math.random()*1300,extra=(6+Math.random()*4)*Math.PI*2,start=currentRotation,target=start+extra,startTime=performance.now();let last=getWinnerIndex(start);
- function animate(now){const p=Math.min((now-startTime)/duration,1),ease=1-Math.pow(1-p,3.8);currentRotation=start+(target-start)*ease;drawWheel();const active=getWinnerIndex(currentRotation);if(active!==last){last=active;playTone(620);const pointer=document.querySelector('.wheel-pointer');pointer.style.transform='translateX(-50%) rotate(-12deg)';setTimeout(()=>pointer.style.transform='translateX(-50%)',70);}
-  if(p<1)requestAnimationFrame(animate);else{isSpinning=false;spinBtn.disabled=false;handleSpinComplete(outcomes[getWinnerIndex(currentRotation)]);}}
- requestAnimationFrame(animate);
-}
-function handleSpinComplete(winner){
- currentSelectedOutcome=winner;playWinSound();launchConfetti();$('selectedOutcomeDisplay').innerHTML=`<span class="text-white">${escapeHTML(winner.text)}</span>`;$('outcomeGlowBar').style.background=winner.color;
- spinHistory.unshift({id:Date.now(),text:winner.text,color:winner.color,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});renderHistory();
- $('resultModalText').textContent=winner.text;$('resultModalCard').style.background=`linear-gradient(135deg,${winner.color},#1e1b4b)`;$('resultModal').classList.remove('hidden');$('resultModal').classList.add('flex');
-}
-
-const confettiCanvas=$('confettiCanvas'),cCtx=confettiCanvas.getContext('2d');let confettiPieces=[],confettiAnimId=null;
-function launchConfetti(){
- confettiCanvas.width=innerWidth;confettiCanvas.height=innerHeight;const palette=['#c084fc','#38bdf8','#f472b6','#facc15','#34d399','#fff'];
- confettiPieces=Array.from({length:120},()=>({x:confettiCanvas.width/2+(Math.random()-.5)*140,y:confettiCanvas.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,size:Math.random()*8+5,color:palette[Math.floor(Math.random()*palette.length)],rotation:Math.random()*360,vRot:(Math.random()-.5)*12,life:1}));
- if(confettiAnimId)cancelAnimationFrame(confettiAnimId);updateConfetti();
-}
-function updateConfetti(){cCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);let alive=false;confettiPieces.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.vRot;p.life-=.008;if(p.life>0){alive=true;cCtx.save();cCtx.globalAlpha=p.life;cCtx.translate(p.x,p.y);cCtx.rotate(p.rotation*Math.PI/180);cCtx.fillStyle=p.color;cCtx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);cCtx.restore();}});if(alive)confettiAnimId=requestAnimationFrame(updateConfetti);else cCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);}
-
-function renderParticipants(){
- $('participantCountBadge').textContent=participants.length;$('statTotalParticipants').textContent=participants.length;
- $('participantsList').innerHTML=participants.length?participants.map(p=>`<div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3"><div class="w-10 h-10 rounded-xl flex items-center justify-center font-black shrink-0" style="background:${escapeHTML(p.color)}">${escapeHTML(p.name.charAt(0).toUpperCase())}</div><div class="min-w-0"><p class="font-bold text-sm truncate">${escapeHTML(p.name)}</p><p class="text-xs text-slate-300 mt-1 break-words">${escapeHTML(p.dare)}</p><p class="text-[10px] text-slate-500 mt-1">${escapeHTML(p.time)}</p></div></div>`).join(''):'<div class="col-span-full py-10 text-center text-slate-400"><p class="text-sm">No participants yet. Spin the wheel and submit your name!</p></div>';
- $('adminParticipantsList').innerHTML=participants.length?participants.map(p=>`<div class="px-4 py-2.5 rounded-xl bg-slate-900/70 text-sm"><b>${escapeHTML(p.name)}</b><span class="text-slate-400 mx-1">→</span><span class="text-cyan-300">${escapeHTML(p.dare)}</span><span class="text-xs text-slate-500 ml-2">${escapeHTML(p.time)}</span></div>`):'<p class="text-sm text-slate-400 py-3 text-center">No participants submitted yet.</p>';
-}
-function renderHistory(){$('historyList').innerHTML=spinHistory.length?spinHistory.map(p=>`<div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/5"><span class="w-3 h-3 rounded-full" style="background:${escapeHTML(p.color)}"></span><span class="text-sm text-slate-200 flex-1 truncate">${escapeHTML(p.text)}</span><span class="text-[11px] text-slate-500">${escapeHTML(p.time)}</span></div>`).join(''):'<div class="py-10 text-center text-slate-400"><p class="text-sm">Your spin history will appear here.</p></div>';}
-function renderAdminOutcomes(){
- $('statTotalOutcomes').textContent=outcomes.length;
- $('adminOutcomesList').innerHTML=outcomes.length?outcomes.map(p=>`<div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-white/10"><div class="flex items-center gap-3 min-w-0"><span class="w-4 h-4 rounded-full shrink-0 border border-white/30" style="background:${escapeHTML(p.color)}"></span><span class="text-sm truncate">${escapeHTML(p.text)}</span></div><button type="button" data-delete-id="${p.id}" class="delete-outcome-btn px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 text-xs shrink-0">Remove</button></div>`).join(''):'<p class="text-sm text-slate-400 py-3 text-center">No outcomes on the wheel.</p>';
- document.querySelectorAll('.delete-outcome-btn').forEach(b=>b.addEventListener('click',()=>{pendingDeleteId=b.dataset.deleteId;$('confirmDeleteModal').classList.remove('hidden');$('confirmDeleteModal').classList.add('flex');}));
-}
-
-// Login with the email address registered in Supabase Authentication.
-adminLoginForm.addEventListener('submit',async e=>{
- e.preventDefault();const email=$('adminUserInput').value.trim(),password=$('adminPassInput').value;adminLoginError.classList.add('hidden');
- const {error}=await supabase.auth.signInWithPassword({email,password});
- if(error){adminLoginError.textContent='Login failed. Check your email and password.';adminLoginError.classList.remove('hidden');return;}
- adminLoginForm.reset();showToast('Welcome back, Admin!','success');
-});
-
-// Send a password recovery email to the deployed Vercel website.
-$('forgotPasswordBtn').addEventListener('click',async()=>{
- const email=adminUserInput.value.trim();adminLoginError.classList.add('hidden');
- if(!email){adminLoginError.textContent='Enter your Admin email address first.';adminLoginError.classList.remove('hidden');adminUserInput.focus();return;}
- const button=$('forgotPasswordBtn');button.disabled=true;button.textContent='Sending recovery email...';
- const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
- button.disabled=false;button.textContent='Forgot Password?';
- if(error){console.error('Password recovery error:',error);adminLoginError.textContent=error.message.includes('rate limit')?'Email limit reached. Wait before requesting another recovery email.':'Could not send recovery email. Check the email and try again later.';adminLoginError.classList.remove('hidden');return;}
- showToast('Password reset email sent. Check your inbox.','success');
-});
-
-// Save the new password after the recovery link establishes a valid Supabase session.
-passwordResetForm.addEventListener('submit',async e=>{
- e.preventDefault();passwordResetError.classList.add('hidden');
- const password=newAdminPassword.value,confirmation=confirmAdminPassword.value;
- if(password.length<8){passwordResetError.textContent='Your password must be at least 8 characters.';passwordResetError.classList.remove('hidden');return;}
- if(password!==confirmation){passwordResetError.textContent='The passwords do not match. Please try again.';passwordResetError.classList.remove('hidden');return;}
- const submitButton=passwordResetForm.querySelector('button[type="submit"]');submitButton.disabled=true;submitButton.textContent='Saving...';
- const {data,error}=await supabase.auth.updateUser({password});
- submitButton.disabled=false;submitButton.textContent='Save New Password';
- if(error){console.error('Password update error:',error);passwordResetError.textContent='Could not update password. The recovery link may have expired. Request a fresh link and try again.';passwordResetError.classList.remove('hidden');return;}
- passwordResetForm.reset();isPasswordRecovery=false;isAdminLoggedIn=Boolean(data?.user);updateAdminView();
- showToast('Password updated successfully. You are now signed in.','success');
-});
-
-// Sign out of the Supabase account.
-$('adminLogoutBtn').addEventListener('click',async()=>{
- const {error}=await supabase.auth.signOut();if(error){showToast('Could not log out. Please try again.','error');return;}
- isPasswordRecovery=false;isAdminLoggedIn=false;updateAdminView();showToast('Logged out successfully.','info');
-});
-
-// Create a new shared dare in Supabase.
-$('addOutcomeForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!isAdminLoggedIn){showToast('Please log in as Admin first.','error');return;}
- const text=$('newOutcomeText').value.trim(),color=$('newOutcomeColor').value;if(!text)return;
- const {error}=await supabase.from('dares').insert({dare_text:text,color});
- if(error){console.error(error);showToast('Could not add dare. Check your admin permissions.','error');return;}
- $('newOutcomeText').value='';await loadDares();showToast('Dare added for everyone!','success');
-});
-$('cancelDeleteBtn').addEventListener('click',()=>{pendingDeleteId=null;$('confirmDeleteModal').classList.add('hidden');$('confirmDeleteModal').classList.remove('flex');});
-$('confirmDeleteBtn').addEventListener('click',async()=>{
- if(pendingDeleteId===null)return;if(!isAdminLoggedIn){showToast('Please log in as Admin first.','error');return;}
- const {error}=await supabase.from('dares').delete().eq('id',pendingDeleteId);
- if(error){console.error(error);showToast('Could not remove dare. Check your admin permissions.','error');}else{await loadDares();showToast('Dare removed for everyone!','success');}
- pendingDeleteId=null;$('confirmDeleteModal').classList.add('hidden');$('confirmDeleteModal').classList.remove('flex');
-});
-
-spinBtn.addEventListener('click',spinWheel);
-window.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();if($('resultModal').classList.contains('hidden')&&adminModal.classList.contains('hidden'))spinWheel();}});
-$('resultDoneBtn').addEventListener('click',()=>{$('resultModal').classList.add('hidden');$('resultModal').classList.remove('flex');$('participantNameInput').focus();});
-$('soundToggleBtn').addEventListener('click',()=>{soundEnabled=!soundEnabled;$('soundIcon').className=soundEnabled?'fa-solid fa-volume-high text-cyan-400':'fa-solid fa-volume-xmark text-slate-400';$('soundLabel').textContent=soundEnabled?'Sound On':'Muted';showToast(soundEnabled?'Sound effects enabled':'Sound effects muted');});
-$('participantForm').addEventListener('submit',e=>{
- e.preventDefault();const name=$('participantNameInput').value.trim();if(!name){showToast('Please enter your name before submitting.','error');return;}
- if(!currentSelectedOutcome){showToast('Spin the wheel first to get a dare!','error');return;}
- participants.unshift({id:Date.now(),name,dare:currentSelectedOutcome.text,color:currentSelectedOutcome.color,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
- $('participantNameInput').value='';renderParticipants();showToast(`${name} joined with a dare!`,'success');
-});
-$('resetHistoryBtn').addEventListener('click',()=>{if(!spinHistory.length)return;spinHistory=[];renderHistory();showToast('Spin history cleared.');});
-$('openAdminBtn').addEventListener('click',openAdminModal);
-$('closeAdminBtn').addEventListener('click',closeAdminModal);
-window.addEventListener('resize',resizeCanvas);
-
-async function initializeApp(){
- resizeCanvas();renderParticipants();renderHistory();renderAdminOutcomes();
- const {data,error}=await supabase.auth.getSession();if(error)console.error('Could not check admin session:',error);
- if(!isPasswordRecovery){isAdminLoggedIn=Boolean(data?.session?.user);updateAdminView();}
- await loadDares();subscribeToDareChanges();
-}
-initializeApp();
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg,type='info'){const d=document.createElement('div');d.className='pointer-events-auto px-4 py-3 rounded-xl border border-white/20 shadow-xl text-sm font-semibold animate-pop-in '+(type==='error'?'bg-rose-600':type==='success'?'bg-emerald-600':'bg-slate-800');d.textContent=msg;$('toastContainer').append(d);setTimeout(()=>d.remove(),3500);}
+function setConnection(ok,msg){$('connectionStatus').innerHTML=`<i class="fa-solid fa-circle text-[7px] mr-1"></i> ${esc(msg)}`;$('connectionStatus').className='text-xs '+(ok?'text-emerald-300':'text-rose-300');}
+function playTone(freq=620,duration=.07){if(!soundEnabled)return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.09,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}}
+function winSound(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,.25),i*90));}
+function resizeCanvas(c,ctx,draw){const size=c.parentElement.clientWidth,dpr=window.devicePixelRatio||1;c.width=size*dpr;c.height=size*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+function drawWheel(c,ctx,items,rotation,emptyText){const size=c.parentElement.clientWidth,cx=size/2,cy=size/2,r=cx-4;ctx.clearRect(0,0,size,size);if(!items.length){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='#1e293b';ctx.fill();ctx.fillStyle='#94a3b8';ctx.font='bold 14px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emptyText,cx,cy);return;}const slice=2*Math.PI/items.length;items.forEach((item,i)=>{const start=rotation+i*slice,end=start+slice;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();ctx.fillStyle=item.color||palette[i%palette.length];ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#ffffff55';ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(10,Math.min(15,r/13))}px Inter`;ctx.shadowColor='#000';ctx.shadowBlur=4;let label=item.label;const max=r*.58;while(ctx.measureText(label+'…').width>max&&label.length>1)label=label.slice(0,-1);if(label!==item.label)label+='…';ctx.fillText(label,r-16,0);ctx.restore();});ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.lineWidth=5;ctx.strokeStyle='#ffffff55';ctx.stroke();}
+function drawPlayers(){drawWheel(playerCanvas,playerCtx,players.map((p,i)=>({id:p.id,label:p.name,color:palette[i%palette.length]})),playerRotation,'Admin adds players');}
+function drawDares(){drawWheel(dareCanvas,dareCtx,dares.map(d=>({id:d.id,label:d.text,color:d.color})),dareRotation,'No dares available');}
+function animateTo(c,ctx,items,targetId,which){return new Promise(resolve=>{if(!items.length){resolve();return;}const idx=items.findIndex(x=>String(x.id)===String(targetId));if(idx<0){resolve();return;}const slice=2*Math.PI/items.length;let rotation=which==='player'?playerRotation:dareRotation;const desired=-Math.PI/2-(idx+.5)*slice;let target=desired+Math.ceil((rotation+Math.PI*2*7-desired)/(Math.PI*2))*Math.PI*2;const start=rotation,delta=target-start,duration=5200,startAt=performance.now();function frame(now){const p=Math.min(1,(now-startAt)/duration),ease=1-Math.pow(1-p,4);rotation=start+delta*ease;if(which==='player'){playerRotation=rotation;drawPlayers();}else{dareRotation=rotation;drawDares();}if(p<1){if(Math.random()<.12)playTone(580,.025);requestAnimationFrame(frame);}else{if(which==='player')playerRotation=target;else dareRotation=target;drawWheel(c,ctx,items.map((x,i)=>({id:x.id,label:which==='player'?x.name:x.text,color:x.color||palette[i%palette.length]})),target,'No items');winSound();resolve();}}requestAnimationFrame(frame);});}
+function updateButtons(){const stage=gameState?.stage||'waiting';$('spinPlayerBtn').disabled=playerBusy||dareBusy||!players.length||!(stage==='waiting'||stage==='result');$('spinDareBtn').disabled=playerBusy||dareBusy||stage!=='player'||!dares.length;$('playerWheelHint').textContent=!players.length?'Admin must add player names.':stage==='player'?'Player selected. Now spin the dare wheel.':stage==='result'?'Previous result saved. Spin again for the next player.':'Anyone can spin to select a player.';$('dareWheelHint').textContent=stage==='player'?'Player selected! Anyone can spin the dare wheel.':'The player wheel must be spun first.';}
+async function loadPlayers(){const {data,error}=await supabase.from('players').select('id,name').order('created_at',{ascending:true});if(error){console.error(error);return;}players=data||[];drawPlayers();$('playerCount').textContent=players.length;$('publicPlayers').innerHTML=players.length?players.map(p=>`<span class="px-3 py-2 rounded-xl bg-white/5 border border-white/10">${esc(p.name)}</span>`).join(''):'<span class="text-slate-500">Admin has not added players yet.</span>';renderAdminPlayers();updateButtons();}
+async function loadDares(){const {data,error}=await supabase.from('dares').select('id,dare_text,color').order('id',{ascending:true});if(error){console.error(error);toast('Could not load dares.','error');return;}dares=(data||[]).map(x=>({id:x.id,text:x.dare_text,color:x.color||'#8b5cf6'}));drawDares();renderAdminDares();updateButtons();}
+async function loadResults(){const {data,error}=await supabase.from('game_results').select('id,player_id,dare_id,dare_text,status,created_at').order('created_at',{ascending:false}).limit(50);if(error){console.error(error);return;}results=data||[];renderResults();renderAdminResults();}
+function renderResults(){const names=new Map(players.map(p=>[String(p.id),p.name]));$('publicResults').innerHTML=results.length?results.map(r=>`<div class="rounded-xl bg-white/5 border border-white/10 p-3"><div class="flex items-center justify-between gap-2"><b class="text-pink-300">${esc(names.get(String(r.player_id))||'Player')}</b><span class="text-[10px] px-2 py-1 rounded-full ${r.status==='Completed'?'bg-emerald-500/20 text-emerald-300':'bg-amber-500/20 text-amber-300'}">${esc(r.status)}</span></div><p class="text-sm text-slate-200 mt-1">${esc(r.dare_text)}</p><p class="text-[10px] text-slate-500 mt-1">${new Date(r.created_at).toLocaleString()}</p></div>`).join(''):'<p class="text-sm text-slate-500">No results yet.</p>';}
+function renderAdminPlayers(){$('adminPlayers').innerHTML=players.length?players.map(p=>`<div class="flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2"><span class="text-sm">${esc(p.name)}</span><button data-remove-player="${esc(p.id)}" class="text-xs text-rose-300 px-2 py-1 rounded-lg bg-rose-500/10">Remove</button></div>`).join(''):'<p class="text-xs text-slate-500">No players added yet.</p>';document.querySelectorAll('[data-remove-player]').forEach(b=>b.onclick=()=>confirmRemove('player',b.dataset.removePlayer));}
+function renderAdminDares(){$('adminDares').innerHTML=dares.length?dares.map(d=>`<div class="flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2"><span class="text-sm min-w-0 truncate">${esc(d.text)}</span><button data-remove-dare="${d.id}" class="text-xs text-rose-300 px-2 py-1 rounded-lg bg-rose-500/10">Remove</button></div>`).join(''):'<p class="text-xs text-slate-500">No dares available.</p>';document.querySelectorAll('[data-remove-dare]').forEach(b=>b.onclick=()=>confirmRemove('dare',b.dataset.removeDare));}
+function renderAdminResults(){if(!$('adminResults'))return;const names=new Map(players.map(p=>[String(p.id),p.name]));$('adminResults').innerHTML=results.length?results.map(r=>`<div class="rounded-2xl bg-slate-900/70 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center gap-3"><div class="flex-1 min-w-0"><p class="font-bold text-pink-300">${esc(names.get(String(r.player_id))||'Player')}</p><p class="text-sm text-slate-200 mt-1">${esc(r.dare_text)}</p><p class="text-[10px] text-slate-500 mt-1">${new Date(r.created_at).toLocaleString()}</p></div><div class="flex items-center gap-2"><span class="text-xs ${r.status==='Completed'?'text-emerald-300':'text-amber-300'}">${esc(r.status)}</span><select data-status-id="${esc(r.id)}" class="text-xs bg-slate-800 border border-white/15 rounded-lg px-2 py-2"><option ${r.status==='Pending'?'selected':''}>Pending</option><option ${r.status==='Completed'?'selected':''}>Completed</option></select></div></div>`).join(''):'<p class="text-sm text-slate-500">No results yet.</p>';document.querySelectorAll('[data-status-id]').forEach(s=>s.onchange=async()=>{const {error}=await supabase.from('game_results').update({status:s.value}).eq('id',s.dataset.statusId);if(error){toast('Could not update status. Check Admin access.','error');await loadResults();}else{toast('Result status updated for everyone.','success');await loadResults();}});}
+async function refreshGameState(initial=false){const {data,error}=await supabase.from('game_state').select('*').eq('id',1).single();if(error){console.error(error);return;}gameState=data;updateButtons();if(initial){await showCurrentGame();return;}await handleGameUpdate(data);}
+async function showCurrentGame(){if(!gameState)return;if(gameState.selected_player_id){const p=players.find(x=>String(x.id)===String(gameState.selected_player_id));if(p)$('selectedPlayer').textContent=p.name;}if(gameState.selected_dare_id){const d=dares.find(x=>String(x.id)===String(gameState.selected_dare_id));if(d)$('selectedDare').textContent=d.text;}if(gameState.stage==='result'){const r=results[0];if(r){const n=players.find(p=>String(p.id)===String(r.player_id))?.name||'Selected player';$('latestResult').textContent=`${n} → ${r.dare_text}`;$('latestStatus').textContent=`Status: ${r.status}`;}}}
+async function handleGameUpdate(state){if(!state)return;const key=`${state.spin_id||'none'}:${state.stage}`;if(key===lastGameEventKey)return;lastGameEventKey=key;gameState=state;updateButtons();if(state.stage==='player'&&state.selected_player_id){playerBusy=true;updateButtons();const p=players.find(x=>String(x.id)===String(state.selected_player_id));if(p){await animateTo(playerCanvas,playerCtx,players,state.selected_player_id,'player');$('selectedPlayer').textContent=p.name;toast(`Player selected: ${p.name}`,'success');}playerBusy=false;updateButtons();}
+if(state.stage==='result'&&state.selected_dare_id){dareBusy=true;updateButtons();const d=dares.find(x=>String(x.id)===String(state.selected_dare_id));if(d){await animateTo(dareCanvas,dareCtx,dares,state.selected_dare_id,'dare');$('selectedDare').textContent=d.text;const p=players.find(x=>String(x.id)===String(state.selected_player_id));const playerName=p?.name||'Selected player';$('latestResult').textContent=`${playerName} → ${d.text}`;$('latestStatus').textContent='Status: Pending';$('modalPlayer').textContent=playerName;$('modalDare').textContent=d.text;$('resultModal').classList.remove('hidden');$('resultModal').classList.add('flex');launchConfetti();toast('A new shared dare result is ready!','success');}dareBusy=false;updateButtons();await loadResults();}}
+async function spinPlayer(){if(playerBusy||dareBusy)return;playerBusy=true;updateButtons();const {data,error}=await supabase.rpc('spin_player');if(error){toast(error.message||'Could not start player spin.','error');playerBusy=false;updateButtons();return;}toast('Player spin started for everyone!','success');}
+async function spinDare(){if(playerBusy||dareBusy)return;dareBusy=true;updateButtons();const {data,error}=await supabase.rpc('spin_dare');if(error){toast(error.message||'Could not start dare spin.','error');dareBusy=false;updateButtons();return;}toast('Dare spin started for everyone!','success');}
+function launchConfetti(){const c=$('confettiCanvas'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let pieces=Array.from({length:90},()=>({x:c.width/2+(Math.random()-.5)*120,y:c.height*.4,vx:(Math.random()-.5)*12,vy:-Math.random()*12-3,s:Math.random()*7+4,l:1,col:palette[Math.floor(Math.random()*palette.length)]}));function go(){x.clearRect(0,0,c.width,c.height);let alive=false;pieces.forEach(p=>{p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.l-=.012;if(p.l>0){alive=true;x.globalAlpha=p.l;x.fillStyle=p.col;x.fillRect(p.x,p.y,p.s,p.s);}});x.globalAlpha=1;if(alive)requestAnimationFrame(go);else x.clearRect(0,0,c.width,c.height);}go();}
+function openAdmin(){ $('adminModal').classList.remove('hidden');$('adminModal').classList.add('flex');updateAdminView();}
+function closeAdmin(){ $('adminModal').classList.add('hidden');$('adminModal').classList.remove('flex');}
+function updateAdminView(){$('adminLoginView').classList.add('hidden');$('passwordResetView').classList.add('hidden');$('adminDashboardView').classList.add('hidden');if(isPasswordRecovery)$('passwordResetView').classList.remove('hidden');else if(isAdmin)$('adminDashboardView').classList.remove('hidden');else $('adminLoginView').classList.remove('hidden');}
+function confirmRemove(type,id){pendingRemoval={type,id};$('confirmTitle').textContent=type==='player'?'Remove Player?':'Remove Dare?';$('confirmMessage').textContent=type==='player'?'Remove this player from the player wheel?':'Remove this dare from the dare wheel?';$('confirmModal').classList.remove('hidden');$('confirmModal').classList.add('flex');}
+function closeConfirm(){$('confirmModal').classList.add('hidden');$('confirmModal').classList.remove('flex');pendingRemoval=null;}
+$('doConfirm').onclick=async()=>{if(!pendingRemoval)return;const {type,id}=pendingRemoval;let result;if(type==='player')result=await supabase.from('players').delete().eq('id',id);else result=await supabase.from('dares').delete().eq('id',id);if(result.error)toast('Could not remove item. It may already be used in a result.','error');else{toast('Removed successfully.','success');if(type==='player')await loadPlayers();else await loadDares();}closeConfirm();};
+$('cancelConfirm').onclick=closeConfirm;
+$('spinPlayerBtn').onclick=spinPlayer;$('spinDareBtn').onclick=spinDare;
+$('soundToggleBtn').onclick=()=>{soundEnabled=!soundEnabled;$('soundIcon').className=soundEnabled?'fa-solid fa-volume-high text-cyan-400':'fa-solid fa-volume-xmark text-slate-400';$('soundLabel').textContent=soundEnabled?'Sound On':'Muted';toast(soundEnabled?'Sound effects enabled':'Sound effects muted');};
+$('openAdminBtn').onclick=openAdmin;$('closeAdminBtn').onclick=closeAdmin;$('resultDoneBtn').onclick=()=>{$('resultModal').classList.add('hidden');$('resultModal').classList.remove('flex');};
+$('adminLoginForm').onsubmit=async e=>{e.preventDefault();$('adminLoginError').classList.add('hidden');const {error}=await supabase.auth.signInWithPassword({email:$('adminUserInput').value.trim(),password:$('adminPassInput').value});if(error){$('adminLoginError').textContent='Login failed. Check your email and password.';$('adminLoginError').classList.remove('hidden');return;}toast('Signed in.','success');};
+$('forgotPasswordBtn').onclick=async()=>{const email=$('adminUserInput').value.trim();if(!email){$('adminLoginError').textContent='Enter your Admin email first.';$('adminLoginError').classList.remove('hidden');return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/'});if(error){$('adminLoginError').textContent=error.message;$('adminLoginError').classList.remove('hidden');}else toast('Recovery email sent. Check your inbox.','success');};
+$('passwordResetForm').onsubmit=async e=>{e.preventDefault();const p=$('newAdminPassword').value,c=$('confirmAdminPassword').value;if(p.length<8||p!==c){$('passwordResetError').textContent=p.length<8?'Use at least 8 characters.':'Passwords do not match.';$('passwordResetError').classList.remove('hidden');return;}const {error}=await supabase.auth.updateUser({password:p});if(error){$('passwordResetError').textContent=error.message;$('passwordResetError').classList.remove('hidden');return;}isPasswordRecovery=false;toast('Password updated.','success');};
+$('adminLogoutBtn').onclick=async()=>{await supabase.auth.signOut();isAdmin=false;updateAdminView();toast('Logged out.');};
+$('addPlayerForm').onsubmit=async e=>{e.preventDefault();const name=$('newPlayerName').value.trim();if(!name)return;const {error}=await supabase.from('players').insert({name});if(error){toast('Could not add player. Check Admin access.','error');return;}$('newPlayerName').value='';await loadPlayers();toast('Player added for everyone.','success');};
+$('addDareForm').onsubmit=async e=>{e.preventDefault();const dare=$('newDareText').value.trim();if(!dare)return;const {error}=await supabase.from('dares').insert({dare_text:dare,color:palette[dares.length%palette.length]});if(error){toast('Could not add dare. Check Admin access.','error');return;}$('newDareText').value='';await loadDares();toast('Dare added for everyone.','success');};
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){isPasswordRecovery=true;isAdmin=false;openAdmin();}else if(event==='SIGNED_OUT'){isAdmin=false;isPasswordRecovery=false;updateAdminView();}else if(event==='USER_UPDATED'&&isPasswordRecovery){isPasswordRecovery=false;isAdmin=Boolean(session?.user);updateAdminView();}else if(!isPasswordRecovery){isAdmin=Boolean(session?.user);updateAdminView();if(isAdmin){loadPlayers();loadDares();loadResults();}}});
+function subscribeRealtime(){channels.push(supabase.channel('live-game-state').on('postgres_changes',{event:'UPDATE',schema:'public',table:'game_state',filter:'id=eq.1'},payload=>{handleGameUpdate(payload.new);} ).subscribe());channels.push(supabase.channel('live-players').on('postgres_changes',{event:'*',schema:'public',table:'players'},async()=>{await loadPlayers();}).subscribe());channels.push(supabase.channel('live-dares').on('postgres_changes',{event:'*',schema:'public',table:'dares'},async()=>{await loadDares();}).subscribe());channels.push(supabase.channel('live-results').on('postgres_changes',{event:'*',schema:'public',table:'game_results'},async()=>{await loadResults();}).subscribe());}
+async function init(){try{resizeCanvas(playerCanvas,playerCtx,drawPlayers);resizeCanvas(dareCanvas,dareCtx,drawDares);window.addEventListener('resize',()=>{resizeCanvas(playerCanvas,playerCtx,drawPlayers);resizeCanvas(dareCanvas,dareCtx,drawDares);});const {data:sessionData}=await supabase.auth.getSession();isAdmin=Boolean(sessionData?.session?.user);updateAdminView();await Promise.all([loadPlayers(),loadDares(),loadResults()]);await refreshGameState(true);subscribeRealtime();setConnection(true,'Connected to live game');}catch(e){console.error(e);setConnection(false,'Could not connect. Refresh the page.');}}
+init();
 </script>
 </body>
 </html>
